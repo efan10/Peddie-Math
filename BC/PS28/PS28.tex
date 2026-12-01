@@ -1,0 +1,283 @@
+\documentclass[12pt]{article}
+
+\setlength{\parindent}{0pt}
+\setcounter{secnumdepth}{3}
+\usepackage[margin=1in]{geometry}
+
+% packages
+\usepackage{amsmath, amsfonts, amsthm, amssymb}
+\usepackage{graphicx, float}
+\usepackage{mathtools}
+\usepackage{titlesec}
+\usepackage{interval}
+\usepackage{hyperref}
+\usepackage{siunitx}
+\usepackage{titling}
+\usepackage{vwcol}
+\usepackage{setspace}
+\usepackage{empheq}
+\usepackage{cancel}
+\usepackage{esdiff}
+\usepackage{multicol}
+\usepackage{mdframed}
+\usepackage{esdiff}
+\usepackage{tikzsymbols}
+\usepackage{multicol}
+\usepackage{tikz}
+\usepackage{varwidth}
+\usepackage{pgfplots}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+
+\intervalconfig {
+	soft open fences
+}
+
+% header
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Ethan Fan}
+\rhead{AP Calculus BC}
+\cfoot{\thepage}
+
+% section format
+\titleformat{\section}
+  {\large \bfseries}
+  {}
+  {0em}
+  {}
+\titlespacing*{\section}{0pt}{0.5em}{0.3em}
+
+\titleformat{\subsection}[runin]
+  {\bfseries}
+  {}
+  {0em}
+  {}
+\titlespacing*{\subsection}{0pt}{0pt}{0em}
+
+\titleformat{\subsubsection}[runin]
+  {\itshape}
+  {(\roman{subsubsection})}
+  {0em}
+  {}
+
+% commands
+\newcommand{\alignedintertext}[1]{%
+  \noalign{%
+    \vskip\belowdisplayshortskip
+    \vtop{\hsize=\linewidth#1\par
+    \expandafter}%
+    \expandafter\prevdepth\the\prevdepth
+  }%
+}
+
+\newcommand*{\paren}[1]{\ensuremath\left(#1\right)}
+\newcommand*{\limit}[2][x]{\ensuremath{\displaystyle\lim_{#1\to#2}}}
+\newcommand*{\Limit}[3][x]{\ensuremath{\displaystyle\lim_{#1\to#2}\left[#3\right]}}
+\newcommand*{\deriv}[1][x]{\ensuremath{\dfrac{\mathrm{d}}{\mathrm{d}#1}}}
+\newcommand*{\Deriv}[2][x]{\ensuremath{\dfrac{\mathrm{d}}{\mathrm{d}#1}\left[#2\right]}}
+\newcommand{\ddx}{\dfrac{d}{dx}}
+\newcommand{\dydx}{\dfrac{dy}{dx}}
+\newcommand{\dydt}{\dfrac{dy}{dt}}
+\newcommand{\dxdt}{\dfrac{dx}{dt}}
+\newcommand*{\iinteg}[2][x]{\ensuremath{\displaystyle\int #2\;\mathrm{d}#1}}
+\newcommand*{\dinteg}[4][x]{\ensuremath{\displaystyle\int_{#2}^{#3}#4\;\mathrm{d}#1}}
+\newcommand*{\abs}[1]{\ensuremath{\left|#1\right|}}
+\newcommand*{\eps}{\varepsilon}
+\newcommand*{\real}{\ensuremath\mathbb{R}}
+\newcommand*{\integer}{\ensuremath\mathbb{Z}}
+\newcommand*{\posint}{\ensuremath\mathbb{Z^+}}
+\newcommand*{\cbrt}[1]{\ensuremath{\sqrt[3]{#1}}}
+\newcommand*{\lheqzero}{\ensuremath{\underset{\text{L'H}}{\overset{\left[\frac00\right]}{=}}}}
+\newcommand*{\lheqinfty}{\ensuremath{\underset{\text{L'H}}{\overset{\left[\frac{\infty}{\infty}\right]}{=}}}}
+\newcommand{\tor}{\text{ or }}
+\newcommand{\floor}[1]{\lfloor #1 \rfloor}
+\newcommand{\at}{\Big|}
+
+\newcommand{\vem}{\vspace{0.5em}}
+\newcommand{\example}[1]{\section{Example #1}}
+\newcommand{\problem}[1]{\section{Problem #1}}
+\newcommand{\subproblem}[1]{\subsection{(#1)} \,}
+
+\DeclareMathOperator{\dne}{DNE}
+\DeclareMathOperator{\sgn}{sgn}
+
+\newcommand{\definition}[1]{\begin{tcolorbox}[colback=red!5!white,colframe=red!75!black,parbox=false] #1 \end{tcolorbox}}
+
+\newcommand{\theorem}[2]{\begin{tcolorbox}[title={#1},colback=blue!5!white,colframe=blue!75!black,parbox=false] #2 \end{tcolorbox}}
+
+\allowdisplaybreaks
+% \postdisplaypenalty=100000
+
+% document
+\begin{document}
+
+\vspace*{0cm}
+
+% opening
+\begin{center}
+    {\Large \bfseries Problem Set 28} \\[0.5cm]
+    {\large Sequences and Series II: Monotonic Sequences} \\[0.35cm]
+    {\normalsize November 18, 2026}
+\end{center}
+
+% problems
+
+\problem{2}
+
+\subproblem{a}
+Monotonic but not bounded. \vem
+
+\subproblem{b}
+Not monotonic but bounded. \vem
+
+\subproblem{c}
+Monotonic and bounded. \vem
+
+\subproblem{d}
+Monotonic and bounded.\vem
+
+\subproblem{e}
+Not monotonic but bounded.
+
+\problem{3}
+
+\subproblem{a}
+Decreasing, bounded, converges.\vem
+
+\subproblem{b}
+Not monotonic, not bounded, diverges.\vem
+
+\subproblem{c}
+Decreasing, bounded, converges.\vem
+
+\subproblem{d}
+Increasing, not bounded, diverges. \vem
+
+\subproblem{e}
+Decreasing, bounded, converges.\vem
+
+\problem{5}
+
+\subproblem{a}
+Monotonic, bounded, convergent; Not monotonic, bounded, divergent; Monotonic, not bounded, divergent; Not monotonic, bounded, convergent.\vem
+
+\subproblem{b}
+
+\begin{enumerate}[label=\roman*.]
+    \item $\{\dfrac{(-1)^n}{n}\}$
+    \item $\{n\}$
+    \item $\{(-1)^n\}$
+    \item Impossible
+    \item Impossible
+\end{enumerate}
+
+\subproblem{c}
+Yes. Both bounded and monotonic are needed.
+
+\problem{7}
+
+\subproblem{a}
+\begin{gather*}
+    r= \{ 1,2,\frac{3}{2},\frac{5}{3},\frac{8}{5},\frac{13}{8},\frac{21}{13}, \frac{34}{21}, \frac{55}{34}, \frac{89}{55}... \}
+\end{gather*}
+The sequence is not monotonic. \vem
+
+\subproblem{b}
+\begin{gather*}
+    r_{n+1} = \frac{F_{n+2}}{F_{n+1}} = \frac{F_{n+1}+F_n}{F_{n+1}} = 1+ \frac{F_n}{F_{n+1}} = 1+\frac{1}{r_n}
+\end{gather*}
+
+\subproblem{c}
+\begin{gather*}
+    \varphi  = 1+\frac{1}{\varphi}\\
+    \varphi^2-\varphi-1=0\\
+    \varphi= \frac{1\pm \sqrt{5}}{2}= \boxed{\frac{1+\sqrt{5}}{2}}
+\end{gather*}
+As $F_n>0$, $r_n>0$.\vem
+
+\subproblem{d}
+\begin{gather*}
+    \lim_{n \to \infty} \frac{F_{n+1}}{F_n}=\lim_{n \to \infty} r_n=\varphi
+\end{gather*}
+
+\problem{8}
+
+\subproblem{a}
+\begin{gather*}
+    a_n = \sum_{k=0}^n \binom{n}{k} \frac{1}{n^k} = \sum_{k=0}^n \frac{1}{k!} \cdot \frac{n(n-1)\cdots (n-k+1)}{n^k}\\
+    = \sum_{k=0}^n \frac{1}{k!} \paren{ 1-\frac{1}{n}} \paren{ 1- \frac{2}{n}} \cdots \paren{ 1- \frac{k-1}{n}}
+\end{gather*}
+
+\subproblem{b}
+\begin{gather*}
+    1-\frac{1}{n+1} > 1-\frac{1}{n}>0\\
+    a_{n+1}>0
+\end{gather*}
+
+\subproblem{c}
+\begin{gather*}
+    \frac{1}{k!} \paren{ 1-\frac{1}{n}} \paren{ 1- \frac{2}{n}} \cdots \paren{ 1- \frac{k-1}{n}} \le \frac{1}{k!} \\
+    a_n \le 1+\sum_{k=1}^n \frac{1}{k!}\\
+    k! \ge 2^k-1\\
+    1+\sum_{k=1}^n \frac{1}{k!} \le 1 + \sum_{k=1}^n \frac{1}{2^{k-1}}\\
+    \sum_{k=1}^n \frac{1}{2^{k-1}} < 2\\
+    \boxed{a_n \le 1 + \sum_{k=1}^{n} \frac{1}{k!} \le 1 + 1 + \frac{1}{2} + \frac{1}{4} + \cdots + \frac{1}{2^{n-1}} < 3}
+\end{gather*}
+
+\subproblem{d}
+As $\{a_n\}$ is increasing and bounded above by 3, it converges to a finite number $e\le 3$.\vem
+
+\subproblem{e}
+\begin{gather*}
+    \frac{1}{k!} \paren{ 1-\frac{1}{n}} \paren{ 1- \frac{2}{n}} \cdots \paren{ 1- \frac{k-1}{n}} \le \frac{1}{k!} \\
+    a_n  \le \sum_{k=0}^m \frac{1}{k!} = s_m\\
+    a_n = \sum_{k=0}^{n} \frac{1}{k!}\left(1 - \frac{1}{n}\right)\cdots\left(1 - \frac{k-1}{n}\right) \ge \sum_{k=0}^{m} \frac{1}{k!}\left(1 - \frac{1}{n}\right)\cdots\left(1 - \frac{k-1}{n}\right)\\
+    \lim_{n \to \infty} a_n = e \ge \sum_{k=0}^{m} \frac{1}{k!} = s_m \implies \lim_{m \to \infty} s_m \le e \\
+    \boxed{e= \lim_{m \to \infty} s_m = 1+1+\frac{1}{2!}+ \frac{1}{3!}+ \cdots }
+\end{gather*}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}
+
