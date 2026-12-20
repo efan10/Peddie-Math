@@ -1,2 +1,2 @@
-# Why are you STEALing my math hw???
-:<
+# Peddie Math Problem Set Solutions
+PDF in LaTeX
